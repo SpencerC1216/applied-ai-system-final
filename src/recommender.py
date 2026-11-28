@@ -20,6 +20,10 @@ TAG_WEIGHT = 0.4            # points per overlapping mood tag
 TAG_MAX = 1.2               # cap on total tag points
 EXPLICIT_PENALTY = 1.0      # points removed for explicit songs when the user avoids them
 
+# --- Related-label partial credit (filled in by the knowledge base; off unless the profile has the keys) ---
+RELATED_GENRE_WEIGHT = 0.75  # song genre is a neighbor of the favorite genre (for example r&b for soul)
+RELATED_MOOD_WEIGHT = 0.35   # song mood is a neighbor of the favorite mood (for example moody for sad)
+
 # --- Diversity penalty (Challenge 3): applied while building the top-k list ---
 ARTIST_FATIGUE = 0.6        # per earlier pick by the same artist; grows each time (0.6, 1.2, 1.8 ...)
 GENRE_FATIGUE = 0.1         # per earlier pick in the same genre; deliberately tiny
@@ -148,6 +152,17 @@ def score_song(user_prefs: Dict, song: Dict, mode=DEFAULT_MODE) -> Tuple[float, 
         score += w.mood
         reasons.append(f"mood match: {song['mood']} (+{w.mood:.1f})")
 
+    # Partial credit for neighboring labels. Only runs when the profile carries a "related_*" list,
+    # so the plain recommender and the old tests behave exactly as before.
+    if song["genre"].lower() != str(user_prefs.get("favorite_genre", "")).lower():
+        if song["genre"].lower() in user_prefs.get("related_genres", []):
+            score += RELATED_GENRE_WEIGHT
+            reasons.append(f"related genre: {song['genre']} (+{RELATED_GENRE_WEIGHT:.2f})")
+    if song["mood"].lower() != str(user_prefs.get("favorite_mood", "")).lower():
+        if song["mood"].lower() in user_prefs.get("related_moods", []):
+            score += RELATED_MOOD_WEIGHT
+            reasons.append(f"related mood: {song['mood']} (+{RELATED_MOOD_WEIGHT:.2f})")
+
     if "target_energy" in user_prefs:
         gap = abs(song["energy"] - user_prefs["target_energy"])
         points = w.energy * (1.0 - gap)
@@ -249,6 +264,7 @@ def recommend_songs(
         genre_count[song["genre"]] = n_genre + 1
         remaining = [r for r in remaining if r[0] is not song]
     return picked
+
 
 class Recommender:
     """OOP wrapper around the functional recommender (used by tests)."""

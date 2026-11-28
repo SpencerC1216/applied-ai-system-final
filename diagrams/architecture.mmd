@@ -1,0 +1,52 @@
+flowchart TD
+    U[/"User profile<br/>genre, mood, energy, acoustic, extras"/] --> V
+
+    subgraph GUARD["Guardrails"]
+        V["Validator<br/>src/validators.py<br/>clean case and spelling, clamp energy,<br/>reject missing or non-numeric fields"]
+    end
+
+    V -- "errors" --> STOP["Stop: show errors,<br/>no recommendations"]
+    V -- "clean profile + warnings" --> R
+
+    subgraph RETRIEVE["Retrieval"]
+        KB[("Knowledge base<br/>data/knowledge_base.json<br/>19 genres, 25 moods")]
+        R["Retriever<br/>src/retriever.py<br/>related genres and moods,<br/>TF-IDF fact lookup"]
+        KB --> R
+    end
+
+    R -- "profile + related labels" --> S
+
+    subgraph CORE["Scoring (existing recommender)"]
+        CSV[("data/songs.csv<br/>70 songs")]
+        S["Scorer and ranker<br/>src/recommender.py<br/>4 scoring modes, diversity penalty"]
+        CSV --> S
+    end
+
+    S -- "top-k songs + score reasons" --> C
+    S -- "top-k songs + score reasons" --> E
+
+    C["Confidence score<br/>src/confidence.py<br/>High / Medium / Low"]
+
+    subgraph EXPLAIN["Explainer"]
+        E["Explainer<br/>src/explainer.py"]
+        L{{"Claude API<br/>optional"}}
+        T["Rule-based template<br/>always available"]
+        G{"Guardrail check<br/>only listed songs, artists<br/>and numbers allowed"}
+        E -- "facts only" --> L
+        L --> G
+        G -- "pass" --> OUT
+        G -- "fail, no key, or API error" --> T
+        E -- "--no-llm" --> T
+    end
+
+    C --> OUT
+    T --> OUT
+    OUT["Report to the user<br/>table, confidence, explanations"]
+
+    V -.-> LOG
+    S -.-> LOG
+    C -.-> LOG
+    G -.-> LOG
+    LOG[("logs/assistant.log<br/>one JSON line per request")]
+
+    H["Human review<br/>read the table, the reasons and the confidence;<br/>python3 eval.py and pytest check the system"] -.-> OUT

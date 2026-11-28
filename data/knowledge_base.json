@@ -1,0 +1,374 @@
+{
+  "genres": {
+    "hip-hop": {
+      "description": "Rhythm-driven music built on beats and rapped vocals, often about confidence, struggle and storytelling.",
+      "related": [
+        "r&b",
+        "funk",
+        "soul"
+      ]
+    },
+    "rock": {
+      "description": "Guitar-driven music with drums and a strong backbeat, from singalong anthems to heavy, intense songs.",
+      "related": [
+        "post-grunge",
+        "grunge",
+        "metal",
+        "pop"
+      ]
+    },
+    "jazz": {
+      "description": "Improvised, instrument-led music with complex chords and a relaxed or late-night feel.",
+      "related": [
+        "soul",
+        "classical",
+        "funk"
+      ]
+    },
+    "pop": {
+      "description": "Catchy, polished songs built for broad appeal, with clear hooks and steady rhythms.",
+      "related": [
+        "r&b",
+        "k-pop",
+        "electronic",
+        "funk"
+      ]
+    },
+    "soul": {
+      "description": "Warm, emotional vocal music rooted in gospel and r&b, often heartfelt and smooth.",
+      "related": [
+        "r&b",
+        "funk",
+        "jazz"
+      ]
+    },
+    "country": {
+      "description": "Story-driven songs with acoustic guitar and plain-spoken vocals about home, love and loss.",
+      "related": [
+        "folk",
+        "rock"
+      ]
+    },
+    "shoegaze": {
+      "description": "Hazy, layered guitar music where vocals blur into walls of sound; dreamy and sometimes heavy.",
+      "related": [
+        "dream-pop",
+        "post-grunge",
+        "rock"
+      ]
+    },
+    "metal": {
+      "description": "Loud, fast, heavily distorted guitar music with powerful drums and an aggressive energy.",
+      "related": [
+        "rock",
+        "grunge",
+        "post-grunge"
+      ]
+    },
+    "r&b": {
+      "description": "Smooth, groove-based vocal music with romantic or confident themes.",
+      "related": [
+        "soul",
+        "pop",
+        "hip-hop",
+        "funk"
+      ]
+    },
+    "funk": {
+      "description": "Groove-first music with tight bass lines and rhythm that makes people dance.",
+      "related": [
+        "soul",
+        "r&b",
+        "pop",
+        "hip-hop"
+      ]
+    },
+    "electronic": {
+      "description": "Music made mostly with synthesizers and drum machines, often built for dancing.",
+      "related": [
+        "pop",
+        "k-pop",
+        "funk"
+      ]
+    },
+    "grunge": {
+      "description": "Raw, loud 1990s guitar rock with a gloomy, frustrated feel.",
+      "related": [
+        "post-grunge",
+        "rock",
+        "metal"
+      ]
+    },
+    "post-grunge": {
+      "description": "Polished, radio-friendly rock that followed grunge, with big choruses and earnest lyrics.",
+      "related": [
+        "grunge",
+        "rock"
+      ]
+    },
+    "latin": {
+      "description": "Music from Spanish- and Portuguese-speaking regions with strong rhythm, often danceable.",
+      "related": [
+        "pop",
+        "hip-hop",
+        "reggae"
+      ]
+    },
+    "reggae": {
+      "description": "Relaxed, off-beat Jamaican music with a laid-back groove and often socially aware lyrics.",
+      "related": [
+        "latin",
+        "soul",
+        "hip-hop"
+      ]
+    },
+    "classical": {
+      "description": "Orchestral or solo instrumental music, from quick virtuoso pieces to calm, graceful concertos.",
+      "related": [
+        "jazz"
+      ]
+    },
+    "k-pop": {
+      "description": "Highly polished Korean pop with strong choreography-friendly beats and bright hooks.",
+      "related": [
+        "pop",
+        "electronic",
+        "r&b"
+      ]
+    },
+    "folk": {
+      "description": "Quiet, acoustic, story-based songs with simple arrangements and an intimate feel.",
+      "related": [
+        "country",
+        "dream-pop"
+      ]
+    },
+    "dream-pop": {
+      "description": "Soft, hazy, airy pop with echoing guitars and a floating, dreamlike mood.",
+      "related": [
+        "shoegaze",
+        "folk"
+      ]
+    }
+  },
+  "moods": {
+    "sad": {
+      "description": "Slow, low-energy songs about loss or heartbreak.",
+      "related": [
+        "moody",
+        "reflective",
+        "brooding",
+        "emotional",
+        "nostalgic"
+      ]
+    },
+    "moody": {
+      "description": "Dark, brooding songs that swing between calm and tense.",
+      "related": [
+        "sad",
+        "brooding",
+        "reflective",
+        "eerie"
+      ]
+    },
+    "reflective": {
+      "description": "Thoughtful, calm songs that invite looking back or thinking things over.",
+      "related": [
+        "sad",
+        "nostalgic",
+        "mellow",
+        "emotional"
+      ]
+    },
+    "brooding": {
+      "description": "Heavy, dark and slow-burning, with a sense of tension.",
+      "related": [
+        "moody",
+        "sad",
+        "eerie",
+        "intense"
+      ]
+    },
+    "emotional": {
+      "description": "Songs that build strong feeling, often with a big vocal or a slow rise.",
+      "related": [
+        "sad",
+        "reflective",
+        "nostalgic",
+        "hopeful"
+      ]
+    },
+    "nostalgic": {
+      "description": "Songs that feel like looking back on a warm or bittersweet memory.",
+      "related": [
+        "reflective",
+        "sad",
+        "romantic",
+        "hopeful"
+      ]
+    },
+    "intense": {
+      "description": "Loud, driving songs with high energy and urgency.",
+      "related": [
+        "angry",
+        "gritty",
+        "restless",
+        "brooding"
+      ]
+    },
+    "angry": {
+      "description": "Aggressive, loud and fast, with raw frustration.",
+      "related": [
+        "intense",
+        "gritty",
+        "restless"
+      ]
+    },
+    "gritty": {
+      "description": "Rough, raw sound with a street or garage edge.",
+      "related": [
+        "angry",
+        "intense",
+        "confident"
+      ]
+    },
+    "restless": {
+      "description": "Fast, jittery songs that feel like they cannot sit still.",
+      "related": [
+        "intense",
+        "angry",
+        "playful"
+      ]
+    },
+    "confident": {
+      "description": "Strong, assured songs with swagger and a steady beat.",
+      "related": [
+        "playful",
+        "gritty",
+        "smooth",
+        "euphoric"
+      ]
+    },
+    "playful": {
+      "description": "Light, fun and bouncy songs that do not take themselves seriously.",
+      "related": [
+        "confident",
+        "euphoric",
+        "hopeful"
+      ]
+    },
+    "hopeful": {
+      "description": "Uplifting songs that build toward something better.",
+      "related": [
+        "euphoric",
+        "playful",
+        "emotional",
+        "nostalgic"
+      ]
+    },
+    "euphoric": {
+      "description": "Joyful, high-energy songs that feel like a peak moment.",
+      "related": [
+        "hopeful",
+        "playful",
+        "confident"
+      ]
+    },
+    "dreamy": {
+      "description": "Soft, floating, atmospheric songs with a hazy feel.",
+      "related": [
+        "hypnotic",
+        "chill",
+        "mellow",
+        "eerie"
+      ]
+    },
+    "mellow": {
+      "description": "Gentle, easygoing songs with low energy.",
+      "related": [
+        "relaxed",
+        "chill",
+        "smooth",
+        "dreamy"
+      ]
+    },
+    "relaxed": {
+      "description": "Slow, easy songs that lower stress.",
+      "related": [
+        "mellow",
+        "chill",
+        "smooth"
+      ]
+    },
+    "chill": {
+      "description": "Laid-back, low-pressure songs good for background listening.",
+      "related": [
+        "relaxed",
+        "mellow",
+        "smooth",
+        "dreamy"
+      ]
+    },
+    "smooth": {
+      "description": "Silky, polished songs with an effortless groove.",
+      "related": [
+        "mellow",
+        "romantic",
+        "chill",
+        "soulful",
+        "confident"
+      ]
+    },
+    "romantic": {
+      "description": "Warm songs about love and closeness.",
+      "related": [
+        "smooth",
+        "soulful",
+        "nostalgic",
+        "mellow"
+      ]
+    },
+    "soulful": {
+      "description": "Songs sung with deep feeling and warmth.",
+      "related": [
+        "smooth",
+        "romantic",
+        "spiritual",
+        "emotional"
+      ]
+    },
+    "spiritual": {
+      "description": "Reverent, searching songs with a sense of the sacred or a bigger meaning.",
+      "related": [
+        "soulful",
+        "reflective",
+        "hopeful"
+      ]
+    },
+    "eerie": {
+      "description": "Strange, unsettling songs with a ghostly or haunted feel.",
+      "related": [
+        "dreamy",
+        "brooding",
+        "moody",
+        "hypnotic"
+      ]
+    },
+    "hypnotic": {
+      "description": "Repeating, trance-like songs that pull you in.",
+      "related": [
+        "dreamy",
+        "eerie",
+        "chill"
+      ]
+    },
+    "swinging": {
+      "description": "Jazz-style songs with a lively, bouncing swing rhythm.",
+      "related": [
+        "playful",
+        "smooth",
+        "confident"
+      ]
+    }
+  }
+}

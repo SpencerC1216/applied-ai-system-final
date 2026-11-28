@@ -1,4 +1,4 @@
-pandas
-pytest
 streamlit
+pandas
 tabulate
+anthropic

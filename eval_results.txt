@@ -1,0 +1,62 @@
+Applied recommender reliability report
+
+1. PROFILE CHECKS (full pipeline, rule-based explainer)
+  profile                                confidence     top pick                         matches-request
+  Smooth Pop (Michael Jackson fan)       High 0.87      Billie Jean (pop)                100%
+  Hip-Hop Confidence                     High 0.95      HUMBLE. (hip-hop)                100%
+  Deep Intense Rock                      High 0.96      Everlong (rock)                  100%
+  Sad Acoustic Ballads                   High 0.83      Hurt (country)                   100%
+  Stadium Singalong (Coldplay fan)       High 0.85      Yellow (rock)                    100%
+  R&B Confidence                         High 0.80      Formation (r&b)                  100%
+  Late-Night Jazz                        High 0.81      Naima (jazz)                     100%
+  Conflicting (sad but 0.9 energy)       Medium 0.61    Ain't No Sunshine (soul)         100%
+  Unknown genre (polka)                  Low 0.38       One More Time (electronic)       40%
+  Middle-of-the-road (no genre fit)      Medium 0.61    Piano Concerto No. 21 in C Majo  40%
+  Clean Mainstream Rap (avoids explicit  High 0.87      HUMBLE. (hip-hop)                100%
+  Deep-Cut Hunter (smaller artists)      High 0.91      Thuggin' (hip-hop)               100%
+  Retro Soul and Country                 High 0.78      Ain't No Sunshine (soul)         100%
+  Epic Long-Form Rock                    High 0.77      Purple Rain (rock)               80%
+  [PASS] Smooth Pop (Michael Jackson fan): confidence in ['High'], top genre pop
+  [PASS] Hip-Hop Confidence: confidence in ['High'], top genre hip-hop
+  [PASS] Deep Intense Rock: confidence in ['High'], top genre rock
+  [PASS] Sad Acoustic Ballads: confidence in ['High'], top genre country
+  [PASS] Stadium Singalong (Coldplay fan): confidence in ['High'], top genre rock
+  [PASS] R&B Confidence: confidence in ['High', 'Medium'], top genre r&b
+  [PASS] Late-Night Jazz: confidence in ['High'], top genre jazz
+  [PASS] Conflicting (sad but 0.9 energy): confidence in ['Low', 'Medium']
+  [PASS] Unknown genre (polka): confidence in ['Low']
+  [PASS] Middle-of-the-road (no genre fit): confidence in ['Low', 'Medium']
+
+2. BAD-INPUT CHECKS (must be repaired or rejected, never crash)
+  [PASS] energy 5 is clamped
+  [PASS] negative energy is clamped
+  [PASS] text energy is rejected
+  [PASS] None genre is rejected
+  [PASS] empty profile is rejected
+  [PASS] list instead of dict is rejected
+  [PASS] misspelled genre is repaired
+  [PASS] very long genre does not crash
+  [PASS] unicode genre does not crash
+  [PASS] genre with code-like text is just a label
+  [PASS] unknown extra field is ignored
+  [PASS] year as text is dropped, not fatal
+
+3. GUARDRAIL CHECKS (simulated LLM answers, no API calls)
+  [PASS] grounded answer is accepted
+  [PASS] answer naming a song outside the list is rejected
+  [PASS] answer naming an artist outside the list is rejected
+  [PASS] answer with an invented statistic is rejected
+  [PASS] answer missing a song is rejected
+  [PASS] free-form chatter is rejected
+
+4. ENHANCEMENT CHECK (knowledge-base related-label credit ON vs OFF)
+  lists that changed: 12/14; #1 pick changed: 0/14
+  [PASS] related-label credit changes lists but keeps most #1 picks  (0 #1 picks changed)
+
+5. CONFIDENCE CHECK (does the label track how well the list matches the request?)
+  High   lists: 11   average share matching genre or mood: 98%
+  Medium lists:  2   average share matching genre or mood: 70%
+  Low    lists:  1   average share matching genre or mood: 40%
+  [PASS] High-confidence lists match the request more than the others
+
+SUMMARY: 30/30 checks passed
